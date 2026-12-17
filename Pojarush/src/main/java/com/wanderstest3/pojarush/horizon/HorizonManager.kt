@@ -78,7 +78,27 @@ object HorizonManager {
     fun ensureFolders() {
         listOf(gameDir, modsDir, nativeModsDir, resourcePacksDir, shaderPacksDir, File(gameDir, "saves"), File(gameDir, "screenshots"), logsDir)
             .forEach { runCatching { it.mkdirs() } }
-        applyFpsPreset()}
+        applyFpsPreset()}    fun applyFpsPreset() {
+        runCatching {
+            val file = File(gameDir, "options.txt")
+            val s = linkedMapOf<String, String>()
+            if (file.isFile) file.readLines().forEach { line ->
+                val i = line.indexOf(':')
+                if (i > 0) s[line.substring(0, i)] = line.substring(i + 1)
+            }
+            s["renderDistance"] = "4"
+            s["simulationDistance"] = "5"
+            s["graphicsMode"] = "0"
+            s["renderClouds"] = "false"
+            s["ao"] = "false"
+            s["particles"] = "2"
+            s["entityShadows"] = "false"
+            s["biomeBlendRadius"] = "0"
+            s["enableVsync"] = "false"
+            s["maxFps"] = "260"
+            file.writeText(s.entries.joinToString("\n") { "${it.key}:${it.value}" } + "\n")
+        }
+    }
     val resources: File get() = File(prepareRoot, ".local/horizon-client/$VERSION")
     val logsDir: File get() = File(gameDir, "logs")
     val crashDir: File get() = File(gameDir, "crash-reports")
