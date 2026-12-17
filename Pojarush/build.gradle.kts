@@ -33,7 +33,7 @@ android {
             applicationIdSuffix = ".starling"
             versionNameSuffix = "-starling"
         }
-        manifestPlaceholders["appLabel"] = if (starling) "Pojarush Starling" else "@string/app_name"
+        manifestPlaceholders["appLabel"] = if (starling) "Pojarush Starling" else "wafer launcher"
         buildConfigField("Boolean", "STARLING", starling.toString())
         buildConfigField("String", "STARLING_VERSION", "\"$starlingVersion\"")
         buildConfigField("String", "OAUTH_CLIENT_ID", "\"${secret("OAUTH_CLIENT_ID", ".oauth_client_id.txt")}\"")
