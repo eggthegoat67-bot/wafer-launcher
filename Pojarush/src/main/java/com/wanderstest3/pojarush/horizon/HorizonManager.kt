@@ -78,7 +78,7 @@ object HorizonManager {
     fun ensureFolders() {
         listOf(gameDir, modsDir, nativeModsDir, resourcePacksDir, shaderPacksDir, File(gameDir, "saves"), File(gameDir, "screenshots"), logsDir)
             .forEach { runCatching { it.mkdirs() } }
-    }
+        applyFpsPreset()}
     val resources: File get() = File(prepareRoot, ".local/horizon-client/$VERSION")
     val logsDir: File get() = File(gameDir, "logs")
     val crashDir: File get() = File(gameDir, "crash-reports")
